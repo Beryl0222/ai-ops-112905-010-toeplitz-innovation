@@ -28,14 +28,6 @@ export function subtract(a, b) {
   return a.map((row, i) => row.map((value, j) => value - b[i][j]));
 }
 
-export function add(a, b) {
-  return a.map((row, i) => row.map((value, j) => value + b[i][j]));
-}
-
-export function scale(a, factor) {
-  return a.map((row) => row.map((value) => value * factor));
-}
-
 export function identity(n) {
   return Array.from({ length: n }, (_, i) =>
     Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)),
@@ -222,10 +214,4 @@ export function symmetricEigen(a) {
 export function minEigenvalue(a) {
   const { values } = symmetricEigen(a);
   return values.length === 0 ? Infinity : values[0];
-}
-
-export function frobeniusNorm(a) {
-  let sum = 0;
-  for (const row of a) for (const value of row) sum += value * value;
-  return Math.sqrt(sum);
 }
